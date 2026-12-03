@@ -1,0 +1,30 @@
+$ PATH=/workspace/nextwork-portfolio/.venv/bin:$PATH TF_PLUGIN_CACHE_DIR=/workspace/nextwork-portfolio/tf-plugin-cache ./local-test.sh
+
+Success! The configuration is valid.
+
+Apply complete! Resources: 16 added, 0 changed, 0 destroyed.
+igw_id = "igw-d9802c0568e041a76"
+private_instance_id = "i-95d74123f0184883c"
+private_sg_id = "sg-97a366f6014d0c5ac"
+private_subnet_id = "subnet-a33d4aecbb947e409"
+public_instance_id = "i-f575a48e77261087d"
+public_instance_public_ip = "54.214.52.172"
+public_subnet_id = "subnet-96faf394333e4cda1"
+vpc_id = "vpc-e90a449404f0ccc07"
+web_sg_id = "sg-176c0c1e0a76a609b"
+PASS: VPC CIDR is 10.0.0.0/16
+PASS: public subnet 10.0.0.0/24 in VPC
+PASS: public subnet auto-assigns public IPs
+PASS: IGW attached to VPC
+PASS: public instance in public subnet
+PASS: private instance in private subnet
+PASS: private instance has no public IP
+PASS: private SG allows SSH only from the public SG
+PASS: public -> private SSH is reachable ({'src NACL egress': True, 'dst NACL ingress': True, 'dst security group': True})
+PASS: public -> private ping is reachable (ICMP rule) ({'src NACL egress': True, 'dst NACL ingress': True, 'dst security group': True})
+PASS: public -> private HTTP is blocked by the private SG ({'src NACL egress': True, 'dst NACL ingress': True, 'dst security group': False})
+PASS: public subnet has an internet route (curl example.com would work)
+PASS: private subnet has no internet route
+ALL 13 CHECKS PASSED
+
+[exit code 0]
